@@ -1,0 +1,27 @@
+/* anatomical arch chart */
+.ta-wrap { width: 100%; }
+.ta-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 8px 0; }
+.ta-zoom { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.ta-scroll { overflow: auto; max-height: 78vh; border-radius: 16px; background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.07), rgba(0,0,0,.12)); border: 1px solid rgba(120,160,255,.18); -webkit-overflow-scrolling: touch; }
+[data-theme="light"] .ta-scroll { background: radial-gradient(circle at 50% 40%, #fff, #eef3fa); border-color: #d5dfee; }
+.ta-svg { display: block; max-width: none; margin: 0 auto; touch-action: pan-x pan-y pinch-zoom; }
+.ta-bone { stroke: #f0b4b4; stroke-opacity: .30; }
+[data-theme="light"] .ta-bone { stroke-opacity: .45; }
+.ta-t { cursor: pointer; }
+.ta-t .ta-body { transition: filter .15s; }
+.ta-t:hover .ta-body, .ta-t:focus .ta-body { filter: drop-shadow(0 0 5px rgba(34,211,238,.9)) brightness(1.05); }
+.ta-t.sel .ta-body { filter: drop-shadow(0 0 4px rgba(6,182,212,.9)); }
+.ta-num { font: 700 13px system-ui, sans-serif; fill: currentColor; opacity: .75; pointer-events: none; }
+.ta-num.sel { fill: #06b6d4; opacity: 1; }
+.ta-jawtitle { font: 600 15px system-ui, sans-serif; fill: currentColor; opacity: .45; pointer-events: none; }
+.ta-side { font: 800 16px system-ui, sans-serif; fill: currentColor; opacity: .4; }
+@media (max-width: 600px) { .ta-scroll { max-height: 70vh; } }
+
+.ta-wrap { margin: 6px 0 2px; }
+.ta-seg { display: inline-flex; border: 1px solid rgba(148,163,184,.4); border-radius: 12px; overflow: hidden; }
+.ta-seg button { min-height: 40px; padding: 6px 14px; border: 0; background: rgba(148,163,184,.12); color: inherit; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; }
+.ta-seg button.on { background: #2563eb; color: #fff; }
+.ta-bar .tcp-btn { min-height: 40px; padding: 6px 12px; }
+.ta-t:focus { outline: none; }
+.ta-t:focus-visible .ta-body { filter: drop-shadow(0 0 5px #38bdf8); }
+@media (max-width: 600px) { .ta-scroll { max-height: 72vh; } }
