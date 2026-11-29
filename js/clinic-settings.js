@@ -444,8 +444,8 @@ function renderGalleryPreview() {
     });
 }
 
-function deleteGalleryImage(index) {
-    if (!confirm("هل أنت متأكد من حذف هذه الصورة؟")) return;
+async function deleteGalleryImage(index) {
+    if (!(await showConfirm("هل أنت متأكد من حذف هذه الصورة؟"))) return;
     galleryImages.splice(index, 1);
     renderGalleryPreview();
     updateStats();

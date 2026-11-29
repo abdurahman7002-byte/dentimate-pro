@@ -3868,9 +3868,9 @@ async function confirmVisit(id){
 async function cancelVisit(id){
 
     if(
-        !confirm(
+        !(await showConfirm(
             "Cancel this visit?"
-        )
+        ))
     ){
         return;
     }

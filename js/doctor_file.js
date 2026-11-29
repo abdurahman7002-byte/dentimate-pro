@@ -2154,7 +2154,7 @@ async function removeDoctorFromService(serviceId) {
 
 
     const confirmed =
-        confirm(
+        await showConfirm(
             "هل أنت متأكد من إزالة الطبيب من هذه الخدمة؟\n\n" +
             "سيتم إزالة ارتباط الطبيب بالخدمة فقط، " +
             "ولن يتم حذف الخدمة أو بيانات المريض."
