@@ -494,6 +494,8 @@ en: {
 
     "edit_service":
         "Edit Service",
+    "add_service":
+        "Add Service",
 
     "save":
         "Save",
@@ -2281,6 +2283,8 @@ ar: {
 
     "edit_service":
         "تعديل الخدمة",
+    "add_service":
+        "إضافة خدمة",
 
     "save":
         "حفظ",
