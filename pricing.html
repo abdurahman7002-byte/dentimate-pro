@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-41GMR2XDN8"></script>
-
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -14,6 +11,7 @@
 <meta charset="UTF-8">
 <script src="js/prefs-early.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1a">
 
   <meta name="author" content="Abdurahman Badawy" >
 <meta name="description" content="Dental Pricing System . Dental Services Pricing in dental clinics by cost struture and option of profit perentage added for value based pricing" >
@@ -24,10 +22,9 @@
 <meta property="og:description" content="Dental Pricing System . Dental Services Pricing in dental clinics by cost struture and option of profit perentage added for value based pricing" >
 <meta property="og:url" content="https://dentprice.com" >
 <meta property="og:" content="website" >
-  
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="icon" href="assets/MY LOGO new new-01.png">
-<title>DentPrice | Abdurahman Badawy</title>
+
+<link rel="icon" href="icon-192.png">
+<title>مساعد التسعير | Dentix Pro</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
@@ -37,300 +34,776 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <link rel="stylesheet" href="css/mobile.css">
+
+<!-- ================= PAGE TEXT (ar + en) ================= -->
+<script>/* ============================================================
+   PRICING ASSISTANT — PAGE TEXT (Arabic + English)
+   The rest of the app keeps its translations in preferences.js.
+   This page keeps its own copy here so the page's words can be
+   finished without touching the shared dictionary.
+   The app's language switch still drives it: applyPricingI18n()
+   reads <html lang>, which preferences.js sets.
+   ============================================================ */
+
+window.PRICING_I18N = {
+
+    ar: {
+        page_title: "مساعد التسعير | Dentix Pro",
+        title: "مساعد التسعير",
+        subtitle: "احسب تكلفة أي خدمة وسعرها النهائي من أصول العيادة ومصاريفها",
+        back_dashboard: "الرجوع للوحة التحكم",
+
+        step1_t: "الأصول",
+        step1_d: "أجهزة وكراسي وأدوات، بسعرها وعمرها والعائد المتوقع",
+        step2_t: "التكاليف الشهرية",
+        step2_d: "إيجار ورواتب وكهرباء ومستهلكات",
+        step3_t: "الخدمات",
+        step3_d: "مواد كل خدمة ووقتها ونسبة الربح",
+
+        assets_title: "الأصول (Assets)",
+        assets_hint: "لكل أصل: السعر، عدد سنوات العمر، ونسبة العائد السنوي. لو مش عايز عائد على الأصل سيبه صفر.",
+        add_asset: "إضافة أصل",
+        work_days: "أيام العمل في الشهر",
+        work_hours: "ساعات العمل في اليوم",
+
+        expenses_title: "التكاليف الشهرية (Monthly Expenses)",
+        expenses_hint: "الإيجار والرواتب والكهرباء وأي مصروف ثابت متكرر كل شهر.",
+        add_expense: "إضافة تكلفة",
+        work_days_exp: "أيام العمل شهرياً",
+        work_hours_exp: "ساعات العمل يومياً",
+
+        assets_summary: "ملخص الأصول",
+        th_asset_name: "اسم الأصل",
+        th_price: "السعر",
+        th_life: "الاهلاك (سنة)",
+        th_roi: "العائد السنوي %",
+        th_fv: "السعر بالعائد طوال سنوات الاهلاك",
+        th_yearly: "التكلفة السنوية",
+        th_monthly: "التكلفة الشهرية",
+        th_daily: "التكلفة اليومية",
+        th_hourly: "الساعة التشغيلية",
+
+        expenses_summary: "ملخص التكاليف الشهرية",
+        th_exp_name: "اسم التكلفة",
+        th_exp_value: "القيمة",
+        th_exp_daily: "نصيب اليوم",
+        th_exp_hourly: "نصيب الساعة",
+
+        services_title: "الخدمات (Services)",
+        services_hint: "لكل خدمة: تكلفة المواد، عدد الساعات في العيادة، ونسبة الربح المطلوبة.",
+        add_service: "إضافة خدمة",
+        download_pdf: "تحميل PDF",
+        services_summary: "ملخص الخدمات",
+        th_service_name: "اسم الخدمة",
+        th_hours: "عدد الساعات",
+        th_materials: "تكلفة المواد",
+        th_profit: "الربح %",
+        th_cost: "سعر التكلفة",
+        th_final: "السعر النهائي",
+
+        guide_title: "طريقة الحساب — دليلك",
+        guide_sub: "شرح فكرة النظام وطريقة الحساب بالتفصيل",
+        g_intro: "يوفر الموقع أدوات بسيطة وسهلة الاستخدام تساعدك على:",
+        g_use1: "حساب تكلفة الخدمات",
+        g_use2: "تحديد سعر مناسب للمريض",
+        g_use3: "تحليل أرباح العيادة",
+        g_goal_intro: "هدفي هو تقديم محتوى مفيد لكل طبيب أسنان يريد تطوير عيادته بشكل علمي واحترافي.",
+        g_idea: "فكرة النظام",
+        g_idea_body: "يتم حساب سعر أي خدمة بناءً على 3 عناصر رئيسية.",
+        g_assets_title: "1) الأصول (Assets)",
+        g_assets_body: "وهي مثل الأجهزة والكراسي والأدوات وغيرها، ويتم:",
+        g_assets_step1: "حساب سعر كل أصل",
+        g_assets_step2: "تقسيمه على عمره الافتراضي (سنوات الاستخدام)",
+        g_assets_step3: "تحويله إلى تكلفة يومية وساعية حسب عدد ساعات العمل",
+        g_assets_how: "طريقة حساب تكلفة الأصول",
+        g_assets_formula_body: "يتم حساب تكلفة الأصل باستخدام نموذج العائد المركب (Compound Growth)، حيث يتم افتراض أن قيمة الأصل تنمو سنوياً بنسبة العائد المحددة خلال عمره الافتراضي.",
+        g_formula_label: "الصيغة المستخدمة:",
+        g_formula_defs: "حيث P = سعر الأصل الأصلي، و r = نسبة العائد السنوي، و n = عدد سنوات عمر الأصل.",
+        g_assets_after: "بعد حساب القيمة المستقبلية يتم استخراج إجمالي العائد، ثم توزيعه على سنوات العمر للحصول على التكلفة السنوية، ومنها يتم حساب التكلفة الشهرية واليومية وسعر الساعة.",
+        g_assets_note: "هذا النموذج يعطي تقديراً أدق لتكلفة الأصل داخل العيادة مقارنة بالحسابات الخطية التقليدية.",
+        sim_title: "محاكاة قيمة الأصل",
+        sim_note: "هذه محاكاة للتوضيح فقط: الأصول بالأعلى تم حسابها بنفس الطريقة. لو مش عايز عائد على الأصول خلي العائد السنوي صفر، وحرّك الأسهم لتشوف التغيير مباشرة.",
+        sim_pv: "سعر الأصل",
+        sim_rate: "العائد السنوي",
+        sim_years: "عدد السنوات",
+        g_exp_title: "2) التكاليف الشهرية (Monthly Expenses)",
+        g_exp_body: "مثل الإيجار والكهرباء والرواتب والمستهلكات، ويتم جمع كل المصاريف الشهرية وتقسيمها على عدد ساعات العمل الشهرية للحصول على تكلفة الساعة التشغيلية.",
+        g_mat_title: "3) تكلفة المواد (Materials)",
+        g_mat_body: "وهي مواد الحشو وأدوات العلاج وأي خامات مستخدمة في الخدمة، ويتم حسابها لكل خدمة على حدة.",
+        g_service_title: "طريقة حساب سعر الخدمة",
+        g_service_body: "أي خدمة (مثل الحشو أو الزراعة) يتم حسابها كالتالي:",
+        g_service_formula_label: "سعر الخدمة =",
+        g_service_p1: "تكلفة المواد + تكلفة وقت العيادة (ساعات الخدمة × تكلفة الساعة) + نصيبها من الأصول والمصاريف + نسبة الربح المطلوبة",
+        g_result_title: "النتيجة",
+        g_result_body: "في النهاية يحصل الطبيب على:",
+        g_result1: "التكلفة الحقيقية لكل خدمة",
+        g_result2: "السعر النهائي مع الربح",
+        g_result3: "معرفة أرباح العيادة بدقة",
+        g_purpose_title: "الهدف من النظام",
+        g_purpose1: "تسعير عادل ومبني على بيانات",
+        g_purpose2: "منع الخسارة بدون ملاحظة",
+        g_purpose3: "تحسين أرباح العيادة",
+        g_purpose4: "تنظيم الإدارة المالية بشكل احترافي",
+
+        ad_label: "إعلان",
+        about_title: "عن المطوّر",
+        about_body: "د. عبدالرحمن بدوي، طبيب أسنان مهتم بإدارة العيادات وتحليل التكاليف. أنشأت هذا الموقع لمساعدة أطباء الأسنان على حساب تكلفة الخدمات وتحديد الأسعار بشكل دقيق.",
+        contact_title: "تواصل معي",
+        rights_title: "حقوق النشر",
+        rights_body: "جميع الحقوق محفوظة.",
+
+        empty_table: "لا توجد بيانات بعد — أضف من الأعلى.",
+
+        new_asset: "أصل جديد",
+        new_expense: "تكلفة جديدة",
+        new_service: "خدمة جديدة",
+        lbl_asset_name: "اسم الأصل",
+        lbl_price: "السعر",
+        lbl_life: "عمر الأصل (سنوات)",
+        lbl_roi: "% العائد السنوي",
+        lbl_exp_name: "اسم التكلفة",
+        lbl_exp_value: "القيمة",
+        lbl_service_name: "اسم الخدمة",
+        lbl_mat: "سعر المواد المستخدمة",
+        lbl_time: "الساعات",
+        lbl_profit: "ربح %",
+        delete: "حذف",
+
+        asset_fallback: "أصل",
+        expense_fallback: "تكلفة",
+        service_fallback: "خدمة {n}",
+
+        total_assets_yearly: "إجمالي الأصول سنوياً",
+        total_assets_monthly: "إجمالي الأصول شهرياً",
+        cost_per_hour: "تكلفة الساعة",
+        total_expenses: "إجمالي التكاليف",
+        total_cost: "إجمالي التكلفة",
+        total_final: "إجمالي السعر النهائي",
+
+        sim_result_title: "النتائج المباشرة",
+        sim_fv: "القيمة المستقبلية",
+        sim_gain: "الربح الكلي"
+    },
+
+    en: {
+        page_title: "Pricing assistant | Dentix Pro",
+        title: "Pricing assistant",
+        subtitle: "Work out what a service costs you and what to charge, from your clinic's assets and running costs",
+        back_dashboard: "Back to dashboard",
+
+        step1_t: "Assets",
+        step1_d: "Equipment, chairs and tools, with price, life and expected return",
+        step2_t: "Monthly costs",
+        step2_d: "Rent, salaries, electricity and consumables",
+        step3_t: "Services",
+        step3_d: "Materials, chair time and profit margin per service",
+
+        assets_title: "Assets",
+        assets_hint: "For each asset: price, useful life in years, and the annual return you want. Leave the return at zero if you do not want one.",
+        add_asset: "Add asset",
+        work_days: "Working days per month",
+        work_hours: "Working hours per day",
+
+        expenses_title: "Monthly expenses",
+        expenses_hint: "Rent, salaries, electricity and any other fixed cost that repeats every month.",
+        add_expense: "Add cost",
+        work_days_exp: "Working days per month",
+        work_hours_exp: "Working hours per day",
+
+        assets_summary: "Assets summary",
+        th_asset_name: "Asset",
+        th_price: "Price",
+        th_life: "Life (years)",
+        th_roi: "Annual return %",
+        th_fv: "Price with return over the life",
+        th_yearly: "Yearly cost",
+        th_monthly: "Monthly cost",
+        th_daily: "Daily cost",
+        th_hourly: "Operating hour",
+
+        expenses_summary: "Monthly costs summary",
+        th_exp_name: "Cost",
+        th_exp_value: "Amount",
+        th_exp_daily: "Per day",
+        th_exp_hourly: "Per hour",
+
+        services_title: "Services",
+        services_hint: "For each service: materials cost, chair time in hours, and the profit margin you want.",
+        add_service: "Add service",
+        download_pdf: "Download PDF",
+        services_summary: "Services summary",
+        th_service_name: "Service",
+        th_hours: "Hours",
+        th_materials: "Materials",
+        th_profit: "Profit %",
+        th_cost: "Cost price",
+        th_final: "Final price",
+
+        guide_title: "How the numbers are worked out",
+        guide_sub: "The method behind every figure on this page",
+        g_intro: "This page gives you three simple tools:",
+        g_use1: "work out what a service costs you",
+        g_use2: "set a fair price for the patient",
+        g_use3: "see where the clinic's profit comes from",
+        g_goal_intro: "It is here to help any dentist run the clinic on numbers instead of guesswork.",
+        g_idea: "The idea",
+        g_idea_body: "A service price is built from three elements.",
+        g_assets_title: "1) Assets",
+        g_assets_body: "Equipment, chairs, instruments and so on. For each one:",
+        g_assets_step1: "take its price",
+        g_assets_step2: "spread it over its useful life in years",
+        g_assets_step3: "turn that into a daily and hourly cost, using your working hours",
+        g_assets_how: "How the asset cost is calculated",
+        g_assets_formula_body: "The asset is treated with compound growth: its value is assumed to grow every year by the return you enter, across its whole life.",
+        g_formula_label: "The formula:",
+        g_formula_defs: "P is the original price, r is the annual return and n is the life in years.",
+        g_assets_after: "The future value is calculated, the total return on top of the price is worked out, and that total is spread over the life to give the yearly cost. From there come the monthly, daily and hourly costs.",
+        g_assets_note: "This gives a closer estimate of what the asset really costs the clinic than a plain straight-line calculation.",
+        sim_title: "Asset value simulator",
+        sim_note: "For illustration only: the assets above are calculated the same way. Set the annual return to zero if you do not want a return, and drag the sliders to watch the numbers change.",
+        sim_pv: "Asset price",
+        sim_rate: "Annual return",
+        sim_years: "Years",
+        g_exp_title: "2) Monthly expenses",
+        g_exp_body: "Rent, electricity, salaries and consumables. All the monthly costs are added together and divided by the working hours in the month, which gives the cost of one operating hour.",
+        g_mat_title: "3) Materials",
+        g_mat_body: "Filling material, treatment supplies and anything else a service uses. This is counted for each service separately.",
+        g_service_title: "How the service price is calculated",
+        g_service_body: "Any service, a filling or an implant, is calculated like this:",
+        g_service_formula_label: "Service price =",
+        g_service_p1: "materials + chair time (service hours × cost per hour) + its share of assets and monthly costs + the profit margin you want",
+        g_result_title: "The result",
+        g_result_body: "You end up with:",
+        g_result1: "the real cost of every service",
+        g_result2: "the final price with profit included",
+        g_result3: "a clear picture of the clinic's profit",
+        g_purpose_title: "What it is for",
+        g_purpose1: "fair pricing built on real data",
+        g_purpose2: "no more silent losses",
+        g_purpose3: "better clinic profit",
+        g_purpose4: "financial management done properly",
+
+        ad_label: "Advertisement",
+        about_title: "About",
+        about_body: "Dr. Abdurahman Badawy, a dentist who works on clinic management and cost analysis. This page exists to help dentists work out the cost of a service and set its price precisely.",
+        contact_title: "Contact",
+        rights_title: "Copyright",
+        rights_body: "All rights reserved.",
+
+        empty_table: "Nothing here yet. Add from above.",
+
+        new_asset: "New asset",
+        new_expense: "New cost",
+        new_service: "New service",
+        lbl_asset_name: "Asset name",
+        lbl_price: "Price",
+        lbl_life: "Life in years",
+        lbl_roi: "Annual return %",
+        lbl_exp_name: "Cost name",
+        lbl_exp_value: "Amount",
+        lbl_service_name: "Service name",
+        lbl_mat: "Materials cost",
+        lbl_time: "Hours",
+        lbl_profit: "Profit %",
+        delete: "Delete",
+
+        asset_fallback: "Asset",
+        expense_fallback: "Cost",
+        service_fallback: "Service {n}",
+
+        total_assets_yearly: "Assets total per year",
+        total_assets_monthly: "Assets total per month",
+        cost_per_hour: "Cost per hour",
+        total_expenses: "Total costs",
+        total_cost: "Total cost",
+        total_final: "Total final price",
+
+        sim_result_title: "Live result",
+        sim_fv: "Future value",
+        sim_gain: "Total return"
+    }
+};
+
+function pricingLanguage() {
+    var lang = (document.documentElement.getAttribute("lang") || "ar").toLowerCase();
+    return lang.indexOf("en") === 0 ? "en" : "ar";
+}
+
+function T(key) {
+    var lang = pricingLanguage();
+    var dict = window.PRICING_I18N[lang] || window.PRICING_I18N.ar;
+    var value = dict[key];
+    if (value === undefined) { value = window.PRICING_I18N.ar[key]; }
+    return value === undefined ? key : value;
+}
+
+/* the small label above an input inside a card the page builds itself */
+function pricingSetLabel(input, key) {
+    if (!input) { return; }
+    var wrap = input.closest(".pr-inp");
+    var label = wrap ? wrap.querySelector("span") : null;
+    if (label) { label.textContent = T(key); }
+}
+
+/* re-label everything the calculation functions wrote into the DOM */
+function refreshPricingText() {
+
+    document.querySelectorAll("#assets .card").forEach(function (card) {
+        var name = card.querySelector(".asset-name");
+        var title = card.querySelector(".asset-title");
+        if (title) { title.textContent = (name && name.value) ? name.value : T("new_asset"); }
+        pricingSetLabel(card.querySelector(".asset-name"), "lbl_asset_name");
+        pricingSetLabel(card.querySelector(".price"), "lbl_price");
+        pricingSetLabel(card.querySelector(".life"), "lbl_life");
+        pricingSetLabel(card.querySelector(".roi"), "lbl_roi");
+        var del = card.querySelector(".delete");
+        if (del) { del.textContent = T("delete"); }
+    });
+
+    document.querySelectorAll("#expenses .card").forEach(function (card) {
+        var name = card.querySelector(".exp-name");
+        var title = card.querySelector(".exp-title");
+        if (title) { title.textContent = (name && name.value) ? name.value : T("new_expense"); }
+        pricingSetLabel(card.querySelector(".exp-name"), "lbl_exp_name");
+        pricingSetLabel(card.querySelector(".exp"), "lbl_exp_value");
+        var del = card.querySelector(".delete");
+        if (del) { del.textContent = T("delete"); }
+    });
+
+    document.querySelectorAll("#services .card").forEach(function (card) {
+        var name = card.querySelector(".name");
+        var title = card.querySelector(".service-title");
+        if (title) { title.textContent = (name && name.value) ? name.value : T("new_service"); }
+        pricingSetLabel(card.querySelector(".name"), "lbl_service_name");
+        pricingSetLabel(card.querySelector(".mat"), "lbl_mat");
+        pricingSetLabel(card.querySelector(".time"), "lbl_time");
+        pricingSetLabel(card.querySelector(".profit"), "lbl_profit");
+        var del = card.querySelector(".delete");
+        if (del) { del.textContent = T("delete"); }
+    });
+
+    /* the summary tables and the three result boxes are written by
+       calcAssets() / calcExpenses() / calcServices(); running them again
+       only re-renders the same numbers with the new labels */
+    if (typeof calcAssets === "function") { calcAssets(); }
+    if (typeof calcExpenses === "function") { calcExpenses(); }
+    if (typeof calcServices === "function") { calcServices(); }
+}
+
+function applyPricingI18n() {
+
+    var dict = window.PRICING_I18N[pricingLanguage()] || window.PRICING_I18N.ar;
+
+    document.querySelectorAll("[data-i18n-p]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n-p");
+        if (dict[key] !== undefined) { el.textContent = dict[key]; }
+    });
+
+    document.querySelectorAll("[data-i18n-p-ph]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n-p-ph");
+        if (dict[key] !== undefined) { el.setAttribute("placeholder", dict[key]); }
+    });
+
+    document.querySelectorAll("[data-empty-key]").forEach(function (el) {
+        var key = el.getAttribute("data-empty-key");
+        if (dict[key] !== undefined) { el.setAttribute("data-empty", dict[key]); }
+    });
+
+    if (dict.page_title) { document.title = dict.page_title; }
+
+    refreshPricingText();
+}
+</script>
 </head>
 
 <body>
 
-<!-- ✅ عداد الزوار -->
- <div class="visitors-box">
-  <h3>Visitors</h3>
-<p id="visitorCount"> : ...</p>
- </div>
+<!-- FLOATING BACKGROUND ICONS -->
+<i class="fa-solid fa-tooth floating-icon icon1" aria-hidden="true"></i>
+<i class="fa-solid fa-heart-pulse floating-icon icon2" aria-hidden="true"></i>
+<i class="fa-solid fa-stethoscope floating-icon icon3" aria-hidden="true"></i>
 
+<div class="pr-shell">
 
+  <!-- ══════════ TOP BAR ══════════ -->
+  <header class="pr-topbar">
 
+    <div class="pr-brand">
+      <span class="pr-brand-icon"><i class="fa-solid fa-calculator"></i></span>
+      <div class="pr-brand-text">
+        <h1 data-i18n-p="title">مساعد التسعير</h1>
+        <p data-i18n-p="subtitle">احسب تكلفة أي خدمة وسعرها النهائي من أصول العيادة ومصاريفها</p>
+      </div>
+    </div>
 
+    <div class="pr-actions">
 
-  
-<header id="home">
-<h1>Pricing System for Dental Clinic
-     <i class="fa-solid fa-tags"></i></h1>
- <div class="dev"> المطوِّر د. عبدالرحمن بدوي</div>
-<!-- Social Media Icons -->
-<div class="social-icons" align="center">
-  
-  <a href="https://www.facebook.com/share/18etVbCoTv/" target="_blank">
-    <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
-  </a>
+      <div class="pr-views" title="Views">
+        <i class="fa-solid fa-eye"></i>
+        <p id="visitorCount"> : ...</p>
+      </div>
 
-  <a href="https://www.instagram.com/abdel_rahman_el_gasor?igsh=eGRxaDRuNm8ybDM0" target="_blank">
-    <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram">
-  </a>
+      <button type="button" class="pr-btn pr-btn-ghost" onclick="goToDashboard()">
+        <i class="fa-solid fa-house"></i>
+        <span data-i18n-p="back_dashboard">الرجوع للوحة التحكم</span>
+      </button>
 
-  <a href="https://www.linkedin.com/in/abdr7mn-badawy-gasor-4b7024379" target="_blank">
-    <img src="https://cdn-icons-png.flaticon.com/512/733/733561.png" alt="LinkedIn">
-  </a>
+      <div class="system-preferences">
 
+        <button type="button" id="languageToggle" class="preference-btn" onclick="toggleLanguage()">
+          <i class="fa-solid fa-language"></i>
+          <span id="languageToggleText">Arabic</span>
+        </button>
 
-</div>
+        <button type="button" id="themeToggle" class="preference-btn" onclick="toggleTheme()">
+          <i id="themeToggleIcon" class="fa-solid fa-moon"></i>
+          <span id="themeToggleText">Dark Mode</span>
+        </button>
 
-<div class="navbar-container">
-<nav class="navbar">
-    <div class="logo"> <b>DentPrice</b> </div>
-<a href="#contact me">Contat Me</a>
-<a href="#aboutme"> About Me </a>
-<a href="#article"> Your Guide</a>
-<a href="#tool"> Calculate</a>
-<a href="#home">Home</a>
-</nav>
-</div>
+      </div>
 
-<button onclick="goToDashboard()"
-style="
-    background: linear-gradient(135deg, #00b09b, #96c93d);
-    color: white;
-    border: none;
-    padding: 14px 22px;
-    border-radius: 14px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    box-shadow: 0 8px 20px rgba(0, 176, 155, 0.35);
-    transition: all 0.3s ease;
-">
-    <i class="fa-solid fa-house"></i>
-    Back to Dashboard
-</button>
- 
-</header>
+    </div>
 
-  <!-- فاصل  -->
-<div class="dashboard-divider"></div>
+  </header>
 
-<section id="tool">
-<h2>الأصول (Assets)</h2>
-<div id="assets"></div>
-<button onclick="addAsset()">إضافة أصل</button>
-<br>
-أيام العمل في الشهر: <input id="assetDays" type="number">
- ساعات العمل في اليوم: <input id="assetHours" type="number">
+  <!-- ══════════ THREE STEPS ══════════ -->
+  <section class="pr-hero" aria-label="steps">
 
-<div class="total" id="assetResult"></div>
-</section>
+    <div class="pr-step">
+      <span class="pr-step-num">1</span>
+      <div>
+        <strong data-i18n-p="step1_t">الأصول</strong>
+        <span data-i18n-p="step1_d">أجهزة وكراسي وأدوات، بسعرها وعمرها والعائد المتوقع</span>
+      </div>
+    </div>
 
-  <!-- فاصل  -->
-<div class="dashboard-divider"></div>
+    <div class="pr-step">
+      <span class="pr-step-num">2</span>
+      <div>
+        <strong data-i18n-p="step2_t">التكاليف الشهرية</strong>
+        <span data-i18n-p="step2_d">إيجار ورواتب وكهرباء ومستهلكات</span>
+      </div>
+    </div>
 
-<section>
-<h2>التكاليف الشهرية (Monthly Expenses)</h2>
-<div id="expenses"></div>
-<button onclick="addExpense()">إضافة تكلفة</button>
-<br>
-  أيام العمل شهريا: <input id="expDays" type="number">
-ساعات العمل يوميا: <input id="expHours" type="number">
+    <div class="pr-step">
+      <span class="pr-step-num">3</span>
+      <div>
+        <strong data-i18n-p="step3_t">الخدمات</strong>
+        <span data-i18n-p="step3_d">مواد كل خدمة ووقتها ونسبة الربح</span>
+      </div>
+    </div>
 
-<div class="total" id="expenseResult"></div>
-</section>
+  </section>
 
-  <!-- فاصل  -->
-<div class="dashboard-divider"></div>
+  <main class="pr-main">
 
-<h3>📊 ملخص الأصول</h3>
-<table id="assetsTable">
-  <thead>
-    <tr>
-      <th>اسم الأصل</th>
-      <th>السعر</th>
-      <th>الاهلاك (سنة)</th>
-      <th>العائدالسنوي%</th>
-      <th> السعر بالعائد طوال سنوات الاهلاك</th>
-      <th>التكلفة السنوية</th>
-      <th>التكلفة الشهرية</th>
-      <th>التكلفة اليومية</th>
-      <th> الساعة التشغيلية</th>
-    </tr>
-  </thead>
-  <tbody></tbody>
-</table>
+    <!-- ══════════ INPUTS: ASSETS + EXPENSES ══════════ -->
+    <div class="pr-grid-2">
 
-  <!-- فاصل  -->
-<div class="dashboard-divider"></div>
+      <section class="panel">
+        <div class="panel-header">
+          <i class="fa-solid fa-couch"></i>
+          <span data-i18n-p="assets_title">الأصول (Assets)</span>
+        </div>
+        <p class="pr-hint" data-i18n-p="assets_hint">لكل أصل: السعر، عدد سنوات العمر، ونسبة العائد السنوي. لو مش عايز عائد على الأصل سيبه صفر.</p>
 
-<h3>📊 ملخص التكاليف الشهرية</h3>
-<table id="expensesTable">
-  <thead>
-    <tr>
-      <th>اسم التكلفة</th>
-      <th>القيمة</th>
-      <th>نصيب اليوم</th>
-      <th>نصيب الساعة</th>
-    </tr>
-  </thead>
-  <tbody></tbody>
-</table>
+        <div id="assets" class="pr-items"></div>
 
-  <!-- فاصل  -->
-<div class="dashboard-divider"></div>
+        <button type="button" class="pr-btn pr-btn-primary" onclick="addAsset()">
+          <i class="fa-solid fa-plus"></i>
+          <span data-i18n-p="add_asset">إضافة أصل</span>
+        </button>
 
-<!-- Ad Space -->
-<div class="ad-container">
-  <p class="ad-label">إعلان</p>
-  
-  <!-- صورة إعلان -->
-  
+        <div class="pr-fields">
+          <label class="pr-field">
+            <span data-i18n-p="work_days">أيام العمل في الشهر</span>
+            <input id="assetDays" type="number" inputmode="decimal">
+          </label>
+          <label class="pr-field">
+            <span data-i18n-p="work_hours">ساعات العمل في اليوم</span>
+            <input id="assetHours" type="number" inputmode="decimal">
+          </label>
+        </div>
 
-  <!-- أو يمكنك وضع كود Google Ads هنا -->
-  <!--
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-XXXXXXXXXXXX"
-       data-ad-slot="XXXXXXXXXX"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  -->
-</div>
+        <div class="total" id="assetResult"></div>
+      </section>
 
-  <!-- فاصل  -->
-<div class="dashboard-divider"></div>
+      <section class="panel">
+        <div class="panel-header">
+          <i class="fa-solid fa-receipt"></i>
+          <span data-i18n-p="expenses_title">التكاليف الشهرية (Monthly Expenses)</span>
+        </div>
+        <p class="pr-hint" data-i18n-p="expenses_hint">الإيجار والرواتب والكهرباء وأي مصروف ثابت متكرر كل شهر.</p>
 
-<h3>📊 ملخص الخدمات</h3>
+        <div id="expenses" class="pr-items"></div>
 
-<table id="servicesTable">
-  <thead>
-    <tr>
-      <th>اسم الخدمة</th>
-      <th>عدد الساعات</th>
-      <th>تكلفة المواد</th>
-      <th>الربح %</th>
-      <th>سعر التكلفة</th>
-      <th>السعر النهائي</th>
-    </tr>
-  </thead>
+        <button type="button" class="pr-btn pr-btn-primary" onclick="addExpense()">
+          <i class="fa-solid fa-plus"></i>
+          <span data-i18n-p="add_expense">إضافة تكلفة</span>
+        </button>
 
-  <tbody></tbody>
-</table>
-  
-  <!-- فاصل  -->
-<div class="dashboard-divider"></div>
+        <div class="pr-fields">
+          <label class="pr-field">
+            <span data-i18n-p="work_days_exp">أيام العمل شهرياً</span>
+            <input id="expDays" type="number" inputmode="decimal">
+          </label>
+          <label class="pr-field">
+            <span data-i18n-p="work_hours_exp">ساعات العمل يومياً</span>
+            <input id="expHours" type="number" inputmode="decimal">
+          </label>
+        </div>
 
-<section>
+        <div class="total" id="expenseResult"></div>
+      </section>
 
-<h2>الخدمات (Servies)</h2>
-<div id="services"></div>
-<button onclick="addService()">إضافة خدمة</button>
+    </div>
 
-<div hidden class="total" id="serviceResult"></div>
-<button onclick="generatePDF()">تحميل PDF</button>
-</section>
+    <!-- ══════════ SUMMARY: ASSETS ══════════ -->
+    <section class="panel">
+      <div class="panel-header">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span data-i18n-p="assets_summary">ملخص الأصول</span>
+      </div>
 
-  <!-- فاصل  -->
-<div class="dashboard-divider"></div>
+      <div class="pr-table-wrap">
+        <table id="assetsTable" class="pr-table pr-table--wide">
+          <thead>
+            <tr>
+              <th data-i18n-p="th_asset_name">اسم الأصل</th>
+              <th data-i18n-p="th_price">السعر</th>
+              <th data-i18n-p="th_life">الاهلاك (سنة)</th>
+              <th data-i18n-p="th_roi">العائد السنوي %</th>
+              <th data-i18n-p="th_fv">السعر بالعائد طوال سنوات الاهلاك</th>
+              <th data-i18n-p="th_yearly">التكلفة السنوية</th>
+              <th data-i18n-p="th_monthly">التكلفة الشهرية</th>
+              <th data-i18n-p="th_daily">التكلفة اليومية</th>
+              <th data-i18n-p="th_hourly">الساعة التشغيلية</th>
+            </tr>
+          </thead>
+          <tbody data-empty-key="empty_table" data-empty="لا توجد بيانات بعد — أضف أصل من الأعلى."></tbody>
+        </table>
+      </div>
+    </section>
 
-<section id="article">
-    <p>
-يوفر الموقع أدوات بسيطة وسهلة الاستخدام تساعدك على:
-</p>
+    <!-- ══════════ SUMMARY: MONTHLY EXPENSES ══════════ -->
+    <section class="panel">
+      <div class="panel-header">
+        <i class="fa-solid fa-wallet"></i>
+        <span data-i18n-p="expenses_summary">ملخص التكاليف الشهرية</span>
+      </div>
 
-<ul>
-<li>حساب تكلفة الخدمات</li>
-<li>تحديد سعر مناسب للمريض</li>
-<li>تحليل أرباح العيادة</li>
-</ul>
+      <div class="pr-table-wrap">
+        <table id="expensesTable" class="pr-table">
+          <thead>
+            <tr>
+              <th data-i18n-p="th_exp_name">اسم التكلفة</th>
+              <th data-i18n-p="th_exp_value">القيمة</th>
+              <th data-i18n-p="th_exp_daily">نصيب اليوم</th>
+              <th data-i18n-p="th_exp_hourly">نصيب الساعة</th>
+            </tr>
+          </thead>
+          <tbody data-empty-key="empty_table" data-empty="لا توجد بيانات بعد — أضف تكلفة من الأعلى."></tbody>
+        </table>
+      </div>
+    </section>
 
-<p>
-هدفي هو تقديم محتوى مفيد لكل طبيب أسنان يريد تطوير عيادته بشكل علمي واحترافي.
-</p>
-<p>
-📌 فكرة النظام
-يتم حساب سعر أي خدمة بناءً على 3 عناصر رئيسية:
-<br>
-<br>
-1) الأصول (Assets) <br>
-وهي مثل:
-<ul>
-<li>الأجهزة</li>
-<li>الكراسي</li>
-<li>الأدوات</li>
-And so on
-</ul>
-يتم:
-<p style="
-  background:#0f172a;
-  color:#e2e8f0;
-  padding:15px;
-  border-radius:10px;
-  line-height:1.7;
-  font-size:14px;
-  margin-top:20px;
-  border:1px solid #334155;
-">
-<strong>طريقة حساب تكلفة الأصول:</strong><br><br>
+    <!-- ══════════ SERVICES ══════════ -->
+    <section class="panel">
+      <div class="panel-header">
+        <i class="fa-solid fa-tooth"></i>
+        <span data-i18n-p="services_title">الخدمات (Services)</span>
+      </div>
+      <p class="pr-hint" data-i18n-p="services_hint">لكل خدمة: تكلفة المواد، عدد الساعات في العيادة، ونسبة الربح المطلوبة.</p>
 
-يتم حساب تكلفة الأصل باستخدام نموذج العائد المركب (Compound Growth)،  
-حيث يتم افتراض أن قيمة الأصل تنمو سنوياً بنسبة العائد المحددة خلال عمره الافتراضي.<br><br>
+      <div id="services" class="pr-items"></div>
 
-الصيغة المستخدمة:<br>
-A = P × (1 + r)^n<br><br>
+      <button type="button" class="pr-btn pr-btn-primary" onclick="addService()">
+        <i class="fa-solid fa-plus"></i>
+        <span data-i18n-p="add_service">إضافة خدمة</span>
+      </button>
 
-حيث:<br>
-- P = سعر الأصل الأصلي<br>
-- r = نسبة العائد السنوي<br>
-- n = عدد سنوات عمر الأصل<br><br>
+      <div class="total" id="serviceResult"></div>
 
-بعد حساب القيمة المستقبلية يتم استخراج إجمالي العائد،  
-ثم توزيعه على سنوات العمر للحصول على التكلفة السنوية،  
-ومنها يتم حساب التكلفة الشهرية واليومية وسعر الساعة.<br><br>
+      <button type="button" class="pr-btn pr-btn-ghost" style="margin-top:14px;" onclick="generatePDF()">
+        <i class="fa-solid fa-file-arrow-down"></i>
+        <span data-i18n-p="download_pdf">تحميل PDF</span>
+      </button>
+    </section>
 
-هذا النموذج يعطي تقديراً أدق لتكلفة الأصل داخل العيادة مقارنة بالحسابات الخطية التقليدية.
+    <!-- ══════════ SUMMARY: SERVICES ══════════ -->
+    <section class="panel">
+      <div class="panel-header">
+        <i class="fa-solid fa-table-list"></i>
+        <span data-i18n-p="services_summary">ملخص الخدمات</span>
+      </div>
 
-<div style="
-  background: linear-gradient(135deg,#0f172a,#1e293b);
-  color:#fff;
-  padding:20px;
-  border-radius:15px;
-  margin-top:20px;
-  border:1px solid #334155;
-">
+      <div class="pr-table-wrap">
+        <table id="servicesTable" class="pr-table">
+          <thead>
+            <tr>
+              <th data-i18n-p="th_service_name">اسم الخدمة</th>
+              <th data-i18n-p="th_hours">عدد الساعات</th>
+              <th data-i18n-p="th_materials">تكلفة المواد</th>
+              <th data-i18n-p="th_profit">الربح %</th>
+              <th data-i18n-p="th_cost">سعر التكلفة</th>
+              <th data-i18n-p="th_final">السعر النهائي</th>
+            </tr>
+          </thead>
+          <tbody data-empty-key="empty_table" data-empty="لا توجد بيانات بعد — أضف خدمة من الأعلى."></tbody>
+        </table>
+      </div>
+    </section>
 
-<h2>🧮 محاكاة قيمة الأصل (Interactive Sliders)</h2>
-<h3>هذه محاكاة للتوضيح , الاصول بالاعلى تمت حسابتها بهذه الطريقة (للفهم فقط)</h3>
-<h6>اذا كنت لا تريد عائد على الاصول يمكنك جعل قيمة العائد السنوي صفر</h6>
-<p style="opacity:0.8">حرّك الأسهم وشاهد التغيير مباشرة</p>
+    <!-- ══════════ GUIDE ══════════ -->
+    <details class="pr-guide" id="article">
+      <summary>
+        <span class="pr-guide-icon"><i class="fa-solid fa-book-open"></i></span>
+        <span class="pr-guide-titles">
+          <strong data-i18n-p="guide_title">طريقة الحساب — دليلك</strong>
+          <em data-i18n-p="guide_sub">شرح فكرة النظام وطريقة الحساب بالتفصيل</em>
+        </span>
+        <i class="fa-solid fa-chevron-down pr-chevron"></i>
+      </summary>
 
-<!-- PV -->
-<label>💰 سعر الأصل: <span id="pvVal">100000</span></label>
-<input id="pv" type="range" min="1000" max="1000000" value="100000"
-style="width:100%" oninput="updateCalc()">
+      <div class="pr-prose">
 
-<br><br>
+        <p data-i18n-p="g_intro">يوفر الموقع أدوات بسيطة وسهلة الاستخدام تساعدك على:</p>
+        <ul>
+          <li data-i18n-p="g_use1">حساب تكلفة الخدمات</li>
+          <li data-i18n-p="g_use2">تحديد سعر مناسب للمريض</li>
+          <li data-i18n-p="g_use3">تحليل أرباح العيادة</li>
+        </ul>
+        <p data-i18n-p="g_goal_intro">هدفي هو تقديم محتوى مفيد لكل طبيب أسنان يريد تطوير عيادته بشكل علمي واحترافي.</p>
 
-<!-- RATE -->
-<label>📈 العائد السنوي  : <span id="rateVal">10</span>%</label>
-<input id="rate" type="range" min="0" max="50" value="10"
-style="width:100%" oninput="updateCalc()">
+        <h3 data-i18n-p="g_idea">فكرة النظام</h3>
+        <p data-i18n-p="g_idea_body">يتم حساب سعر أي خدمة بناءً على 3 عناصر رئيسية.</p>
 
-<br><br>
+        <h3 data-i18n-p="g_assets_title">1) الأصول (Assets)</h3>
+        <p data-i18n-p="g_assets_body">وهي مثل الأجهزة والكراسي والأدوات وغيرها، ويتم:</p>
+        <ul>
+          <li data-i18n-p="g_assets_step1">حساب سعر كل أصل</li>
+          <li data-i18n-p="g_assets_step2">تقسيمه على عمره الافتراضي (سنوات الاستخدام)</li>
+          <li data-i18n-p="g_assets_step3">تحويله إلى تكلفة يومية وساعية حسب عدد ساعات العمل</li>
+        </ul>
 
-<!-- YEARS -->
-<label>📅 عدد السنوات: <span id="yearsVal">10</span></label>
-<input id="years" type="range" min="1" max="30" value="10"
-style="width:100%" oninput="updateCalc()">
+        <div class="pr-formula">
+          <p><strong data-i18n-p="g_assets_how">طريقة حساب تكلفة الأصول</strong></p>
+          <p data-i18n-p="g_assets_formula_body">يتم حساب تكلفة الأصل باستخدام نموذج العائد المركب (Compound Growth)، حيث يتم افتراض أن قيمة الأصل تنمو سنوياً بنسبة العائد المحددة خلال عمره الافتراضي.</p>
+          <p><span data-i18n-p="g_formula_label">الصيغة المستخدمة:</span> <code>A = P × (1 + r)^n</code></p>
+          <p data-i18n-p="g_formula_defs">حيث P = سعر الأصل الأصلي، و r = نسبة العائد السنوي، و n = عدد سنوات عمر الأصل.</p>
+          <p data-i18n-p="g_assets_after">بعد حساب القيمة المستقبلية يتم استخراج إجمالي العائد، ثم توزيعه على سنوات العمر للحصول على التكلفة السنوية، ومنها يتم حساب التكلفة الشهرية واليومية وسعر الساعة.</p>
+          <p data-i18n-p="g_assets_note">هذا النموذج يعطي تقديراً أدق لتكلفة الأصل داخل العيادة مقارنة بالحسابات الخطية التقليدية.</p>
+        </div>
 
-<hr style="border:1px solid #334155; margin:15px 0">
+        <!-- INTERACTIVE SIMULATION -->
+        <div class="pr-sim">
+          <div class="pr-sim-head">
+            <i class="fa-solid fa-sliders"></i>
+            <span data-i18n-p="sim_title">محاكاة قيمة الأصل</span>
+          </div>
+          <p class="pr-sim-note" data-i18n-p="sim_note">هذه محاكاة للتوضيح فقط: الأصول بالأعلى تم حسابها بنفس الطريقة. لو مش عايز عائد على الأصول خلي العائد السنوي صفر، وحرّك الأسهم لتشوف التغيير مباشرة.</p>
 
-<div id="result" style="
-  font-size:18px;
-  background:#0f172a;
-  padding:15px;
-  border-radius:10px;
-  border:1px solid #334155;
-  transition:0.3s;
-">
-النتيجة تظهر هنا...
-</div>
+          <div class="pr-sim-row">
+            <label>
+              <span data-i18n-p="sim_pv">سعر الأصل</span>
+              <span id="pvVal">100000</span>
+            </label>
+            <input id="pv" type="range" min="1000" max="1000000" value="100000" oninput="updateCalc()">
+          </div>
+
+          <div class="pr-sim-row">
+            <label>
+              <span data-i18n-p="sim_rate">العائد السنوي</span>
+              <span><span id="rateVal">10</span>%</span>
+            </label>
+            <input id="rate" type="range" min="0" max="50" value="10" oninput="updateCalc()">
+          </div>
+
+          <div class="pr-sim-row">
+            <label>
+              <span data-i18n-p="sim_years">عدد السنوات</span>
+              <span id="yearsVal">10</span>
+            </label>
+            <input id="years" type="range" min="1" max="30" value="10" oninput="updateCalc()">
+          </div>
+
+          <div id="result" class="pr-sim-result">النتيجة تظهر هنا...</div>
+        </div>
+
+        <h3 data-i18n-p="g_exp_title">2) التكاليف الشهرية (Monthly Expenses)</h3>
+        <p data-i18n-p="g_exp_body">مثل الإيجار والكهرباء والرواتب والمستهلكات، ويتم جمع كل المصاريف الشهرية وتقسيمها على عدد ساعات العمل الشهرية للحصول على تكلفة الساعة التشغيلية.</p>
+
+        <h3 data-i18n-p="g_mat_title">3) تكلفة المواد (Materials)</h3>
+        <p data-i18n-p="g_mat_body">وهي مواد الحشو وأدوات العلاج وأي خامات مستخدمة في الخدمة، ويتم حسابها لكل خدمة على حدة.</p>
+
+        <h3 data-i18n-p="g_service_title">طريقة حساب سعر الخدمة</h3>
+        <p data-i18n-p="g_service_body">أي خدمة (مثل الحشو أو الزراعة) يتم حسابها كالتالي:</p>
+        <div class="pr-formula">
+          <p><strong data-i18n-p="g_service_formula_label">سعر الخدمة =</strong></p>
+          <p data-i18n-p="g_service_p1">تكلفة المواد + تكلفة وقت العيادة (ساعات الخدمة × تكلفة الساعة) + نصيبها من الأصول والمصاريف + نسبة الربح المطلوبة</p>
+        </div>
+
+        <h3 data-i18n-p="g_result_title">النتيجة</h3>
+        <p data-i18n-p="g_result_body">في النهاية يحصل الطبيب على:</p>
+        <ul>
+          <li data-i18n-p="g_result1">التكلفة الحقيقية لكل خدمة</li>
+          <li data-i18n-p="g_result2">السعر النهائي مع الربح</li>
+          <li data-i18n-p="g_result3">معرفة أرباح العيادة بدقة</li>
+        </ul>
+
+        <h3 data-i18n-p="g_purpose_title">الهدف من النظام</h3>
+        <ul>
+          <li data-i18n-p="g_purpose1">تسعير عادل ومبني على بيانات</li>
+          <li data-i18n-p="g_purpose2">منع الخسارة بدون ملاحظة</li>
+          <li data-i18n-p="g_purpose3">تحسين أرباح العيادة</li>
+          <li data-i18n-p="g_purpose4">تنظيم الإدارة المالية بشكل احترافي</li>
+        </ul>
+
+      </div>
+    </details>
+
+    <!-- ══════════ AD SLOT ══════════ -->
+    <div class="ad-container">
+      <p class="ad-label" data-i18n-p="ad_label">إعلان</p>
+    </div>
+
+    <!-- ══════════ FOOTER ══════════ -->
+    <footer class="pr-footer" id="aboutme">
+
+      <div class="footer-section">
+        <h3 data-i18n-p="about_title">عن المطوّر</h3>
+        <p data-i18n-p="about_body">د. عبدالرحمن بدوي، طبيب أسنان مهتم بإدارة العيادات وتحليل التكاليف. أنشأت هذا الموقع لمساعدة أطباء الأسنان على حساب تكلفة الخدمات وتحديد الأسعار بشكل دقيق.</p>
+        <div class="pr-social">
+          <a href="https://www.facebook.com/share/18etVbCoTv/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/abdel_rahman_el_gasor?igsh=eGRxaDRuNm8ybDM1" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/in/abdr7mn-badawy-gasor-4b7024379" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-section" id="contact me">
+        <h3 data-i18n-p="contact_title">تواصل معي</h3>
+        <div class="pr-contact-line">
+          <i class="fa-solid fa-envelope"></i>
+          <a href="mailto:abdurahman7002@gmail.com">abdurahman7002@gmail.com</a>
+        </div>
+        <div class="pr-contact-line">
+          <i class="fa-solid fa-phone"></i>
+          <a href="tel:+201097183135">0109 718 3135</a>
+        </div>
+        <a href="https://wa.me/201097183135" target="_blank" rel="noopener" class="pr-whatsapp">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+
+      <div class="footer-section">
+        <h3 data-i18n-p="rights_title">حقوق النشر</h3>
+        <p>© 2026 <span data-i18n-p="rights_body">جميع الحقوق محفوظة.</span></p>
+      </div>
+
+    </footer>
+
+  </main>
 
 </div>
 
@@ -358,10 +831,10 @@ box.style.opacity = "0.6";
 setTimeout(()=>{
 
 box.innerHTML = `
-<b>📊 النتائج المباشرة:</b><br><br>
-💰 القيمة المستقبلية: <b>${fv.toFixed(2)}</b><br>
-📈 الربح الكلي: <b>${gain.toFixed(2)}</b><br>
-🧮 FV = PV(1+r)^n
+<b>${T("sim_result_title")}</b><br><br>
+${T("sim_fv")}: <b>${fv.toFixed(2)}</b><br>
+${T("sim_gain")}: <b>${gain.toFixed(2)}</b><br>
+<span dir="ltr">FV = PV(1+r)^n</span>
 `;
 
 box.style.transform = "scale(1)";
@@ -374,96 +847,6 @@ box.style.opacity = "1";
 // تشغيل أولي
 updateCalc();
 </script>
-</p>
-حساب سعر كل أصل
-تقسيمه على عمره الافتراضي (سنوات الاستخدام)
-تحويله إلى تكلفة يومية وساعية حسب عدد ساعات العمل.
-<br>
-<br>
-2) التكاليف الشهرية (Monthly Expenses) <br>
-مثل:
-<ul>
-  <li>
-الإيجار
-  </li> 
- <li>الكهرباء</li>
-<li>الرواتب</li>
-<li>المستهلكات</li>
-And so on
-</ul>
-يتم:
-جمع كل المصاريف الشهرية
-تقسيمها على عدد ساعات العمل الشهرية 👉 للحصول على تكلفة الساعة التشغيلية
-<br>
-<br>
-3) تكلفة المواد (Materials) : <br>
-وهي
-مواد الحشو
-أدوات العلاج
-أي خامات مستخدمة في الخدمة
-يتم حسابها لكل خدمة على حدة
-📌 طريقة حساب سعر الخدمة
-<br>
-أي خدمة (مثل الحشو أو الزراعة) يتم حسابها كالتالي:
-<br>
-سعر الخدمة =
-تكلفة المواد
-تكلفة وقت العيادة (ساعات الخدمة × تكلفة الساعة)
-نصيبها من الأصول والمصاريف
-نسبة الربح المطلوبة
-<br>
-📊 النتيجة
-في النهاية يحصل الطبيب على:
-التكلفة الحقيقية لكل خدمة
-السعر النهائي مع الربح
-معرفة أرباح العيادة بدقة.
-<br>
-
-🎯 الهدف من النظام :
-  <ul>
- <li>تسعير عادل ومبني على بيانات </li>
-<li>منع الخسارة بدون ملاحظة </li>
-<li>تحسين أرباح العيادة </li>
-<li>تنظيم الإدارة المالية بشكل احترافي. </li>
-    
-  </ul>
-
-</p>
-
-</section>
-
-<footer id="aboutme">
-  
-<div class="footer-section">
-
-    <div id="aboutme">
-<h3>About Me</h3>
-  <p> Egyptian Dentist د. عبدالرحمن بدوي
-<br>
-طبيب أسنان مهتم بإدارة العيادات وتحليل التكاليف.
-قمت بإنشاء هذا الموقع لمساعدة أطباء الأسنان على حساب تكلفة الخدمات
-وتحديد الأسعار بشكل دقيق لتحقيق أفضل ربح ممكن.
-
-  </p> 
-    </div>
-  </div> <div class="footer-section">
-<div id="contact me" >
-    <h3>Contat Me</h3>
-<p> <a href="mailto:abdurahman7002@gmail.com">Email</a> Abdurahman7002@gmail.com</p>
-    <p> <a href="tel:+201097183135">Phone </a>201097183135 </p>
-    <a href="https://wa.me/201097183135" target="_blank" class="whatsapp-contact">
-    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
-      <span>WhatsApp</span>
-  </a>
-
-
-</div>
-  
-  </div> <div class="footer-section"> <h3>حقوق النشر</h3> <p>© 2026 جميع الحقوق محفوظة.</p> </div>
-
-  
-</footer>
-
 
 <!-- =====================================================
      DENTIX PRO — BOTTOM NAVIGATION
@@ -878,41 +1261,35 @@ function addAsset() {
     div.className = 'card';
 
     div.innerHTML = `
-<details style="margin-bottom:10px; border:1px solid #ddd; border-radius:10px; padding:8px;">
+<details class="pr-item" open>
 
-  <summary class="asset-title" style="
-      cursor:pointer;
-      font-weight:600;
-      padding:10px;
-      background:#f5f5f5;
-      border-radius:8px;
-      user-select:none;
-  ">
-    أصل جديد
-  </summary>
+  <summary class="asset-title">${T("new_asset")}</summary>
 
-  <div style="padding:10px; margin-top:10px; display:flex; flex-direction:column; gap:10px;">
+  <div class="pr-item-body">
 
-    <input type="text" class="asset-name" placeholder="اسم الأصل">
+    <label class="pr-inp">
+      <span>${T("lbl_asset_name")}</span>
+      <input type="text" class="asset-name">
+    </label>
 
-    <input type="number" class="price" placeholder="السعر">
+    <div class="pr-item-row">
+      <label class="pr-inp">
+        <span>${T("lbl_price")}</span>
+        <input type="number" inputmode="decimal" class="price">
+      </label>
+      <label class="pr-inp">
+        <span>${T("lbl_life")}</span>
+        <input type="number" inputmode="decimal" class="life">
+      </label>
+    </div>
 
-    <input type="number" class="life" placeholder="عمر الأصل (سنوات)">
+    <label class="pr-inp">
+      <span>${T("lbl_roi")}</span>
+      <input type="number" inputmode="decimal" class="roi">
+    </label>
 
-    <input type="number" class="roi" placeholder="% العائد السنوي">
-
-    <button class="delete"
-        onclick="this.closest('.card').remove(); calcAssets()"
-        style="
-            background:#ff4d4d;
-            color:white;
-            border:none;
-            padding:8px;
-            border-radius:6px;
-            cursor:pointer;
-        ">
-        حذف
-    </button>
+    <button type="button" class="delete"
+        onclick="this.closest('.card').remove(); calcAssets()">${T("delete")}</button>
 
   </div>
 
@@ -945,7 +1322,7 @@ function calcAssets() {
 
     prices.forEach((p, i) => {
 
-        let name = names[i].value || "أصل";
+        let name = names[i].value || T("asset_fallback");
         let price = parseFloat(p.value) || 0;
         let life = parseFloat(lifes[i].value) || 1;
         let roi = parseFloat(rois[i].value) || 0;
@@ -1005,9 +1382,9 @@ function calcAssets() {
     let hourlyTotal = dailyTotal / hours;
 
     document.getElementById('assetResult').innerText =
-`إجمالي الأصول سنوياً: ${yearlyTotal.toFixed(2)}
-إجمالي الأصول شهرياً: ${monthlyTotal.toFixed(2)}
-تكلفة الساعة: ${hourlyTotal.toFixed(2)}`;
+`${T("total_assets_yearly")}: ${yearlyTotal.toFixed(2)}
+${T("total_assets_monthly")}: ${monthlyTotal.toFixed(2)}
+${T("cost_per_hour")}: ${hourlyTotal.toFixed(2)}`;
 
     return hourlyTotal;
 }
@@ -1018,37 +1395,24 @@ function addExpense() {
   div.className = 'card';
 
   div.innerHTML = `
-<details style="margin-bottom:10px; border:1px solid #ddd; border-radius:10px; padding:8px;">
+<details class="pr-item" open>
 
-  <summary class="exp-title" style="
-      cursor:pointer;
-      font-weight:600;
-      padding:10px;
-      background:#f5f5f5;
-      border-radius:8px;
-      user-select:none;
-  ">
-    تكلفة جديدة
-  </summary>
+  <summary class="exp-title">${T("new_expense")}</summary>
 
-  <div style="padding:10px; margin-top:10px; display:flex; flex-direction:column; gap:10px;">
+  <div class="pr-item-body">
 
-    <input type="text" class="exp-name" placeholder="اسم التكلفة">
+    <label class="pr-inp">
+      <span>${T("lbl_exp_name")}</span>
+      <input type="text" class="exp-name">
+    </label>
 
-    <input type="number" class="exp" placeholder="القيمة">
+    <label class="pr-inp">
+      <span>${T("lbl_exp_value")}</span>
+      <input type="number" inputmode="decimal" class="exp">
+    </label>
 
-    <button class="delete"
-        onclick="this.closest('.card').remove(); calcExpenses()"
-        style="
-            background:#ff4d4d;
-            color:white;
-            border:none;
-            padding:8px;
-            border-radius:6px;
-            cursor:pointer;
-        ">
-        حذف
-    </button>
+    <button type="button" class="delete"
+        onclick="this.closest('.card').remove(); calcExpenses()">${T("delete")}</button>
 
   </div>
 
@@ -1072,7 +1436,7 @@ function addExpense() {
 
 function calcExpenses(){
 let exps=document.querySelectorAll('.exp');
-let names=document.querySelectorAll('#expenses input:first-child');
+let names=document.querySelectorAll('#expenses .exp-name');
 
 let tableBody = document.querySelector("#expensesTable tbody");
 tableBody.innerHTML = "";
@@ -1083,7 +1447,7 @@ let days=document.getElementById('expDays').value||1;
 let hours=document.getElementById('expHours').value||1;
 
 exps.forEach((e,i)=>{
-let name = names[i].value || "تكلفة";
+let name = names[i].value || T("expense_fallback");
 let value=parseFloat(e.value)||0;
 
 let daily = value / days;
@@ -1105,8 +1469,8 @@ tableBody.innerHTML += `
 let hourlyTotal = total/(days*hours);
 
 document.getElementById('expenseResult').innerText=
-`إجمالي التكاليف: ${total.toFixed(2)}
-تكلفة الساعة: ${hourlyTotal.toFixed(2)}`;
+`${T("total_expenses")}: ${total.toFixed(2)}
+${T("cost_per_hour")}: ${hourlyTotal.toFixed(2)}`;
 
 return hourlyTotal;
 }
@@ -1118,34 +1482,35 @@ function addService() {
   div.className = 'card';
 
   div.innerHTML = `
-<details style="margin-bottom:10px; border:1px solid #ddd; border-radius:10px; padding:8px;">
+<details class="pr-item" open>
 
-  <summary class="service-title" style="
-      cursor:pointer;
-      font-weight:600;
-      padding:10px;
-      background:#f5f5f5;
-      border-radius:8px;
-      user-select:none;
-  ">
-    خدمة جديدة
-  </summary>
+  <summary class="service-title">${T("new_service")}</summary>
 
-  <div style="padding:10px; margin-top:10px; display:flex; flex-direction:column; gap:10px;">
+  <div class="pr-item-body">
 
-    <input type="text" class="name" placeholder="اسم الخدمة">
+    <label class="pr-inp">
+      <span>${T("lbl_service_name")}</span>
+      <input type="text" class="name">
+    </label>
 
-    <input type="number" class="mat" placeholder="سعر المواد المستخدمة">
+    <div class="pr-item-row">
+      <label class="pr-inp">
+        <span>${T("lbl_mat")}</span>
+        <input type="number" inputmode="decimal" class="mat">
+      </label>
+      <label class="pr-inp">
+        <span>${T("lbl_time")}</span>
+        <input type="number" inputmode="decimal" class="time">
+      </label>
+    </div>
 
-    <input type="number" class="time" placeholder="الساعات">
+    <label class="pr-inp">
+      <span>${T("lbl_profit")}</span>
+      <input type="number" inputmode="decimal" class="profit">
+    </label>
 
-    <input type="number" class="profit" placeholder="ربح %">
-
-    <button class="delete"
-        onclick="this.closest('.card').remove(); calcServices()"
-        style="background:#ff4d4d;color:white;border:none;padding:8px;border-radius:6px;cursor:pointer;">
-        حذف
-    </button>
+    <button type="button" class="delete"
+        onclick="this.closest('.card').remove(); calcServices()">${T("delete")}</button>
 
   </div>
 
@@ -1189,7 +1554,7 @@ let profit=parseFloat(profits[i].value)||0;
 let base = mat + (time * (assetH + expH));
 let final = base + (base * profit/100);
 
-let name = names[i].value || `خدمة ${i+1}`;
+let name = names[i].value || T("service_fallback").replace("{n}", i + 1);
 
 totalCost += base;
 totalFinal += final;
@@ -1212,8 +1577,8 @@ tbody.appendChild(row);
 
 // ما فيش إجمالي هنا
 document.getElementById('serviceResult').innerText =
-`إجمالي التكلفة: ${totalCost.toFixed(2)}
-إجمالي السعر النهائي: ${totalFinal.toFixed(2)}`;
+`${T("total_cost")}: ${totalCost.toFixed(2)}
+${T("total_final")}: ${totalFinal.toFixed(2)}`;
 }
 
 
@@ -1242,7 +1607,6 @@ calcServices();
 
 </script>
 
-
 <script>
 function goToDashboard(){
     window.location.href = "dashboard.html";
@@ -1254,6 +1618,7 @@ function goToDashboard(){
 <script src="js/employees-nav.js"></script>
 <script>window.PAGE_KEY = "control";</script>
 <script src="js/page-guard.js"></script>
+
 <script>
 
 const supabaseClient = window.supabaseClient;
@@ -1333,7 +1698,11 @@ async function loadAssets(){
         last.querySelector(".roi").value = item.roi;
 
         last.querySelector(".asset-title").innerText =
-        item.name || "أصل جديد";
+        item.name || T("new_asset");
+
+        /* saved rows come back folded: tap the row to edit it */
+        var assetBox = last.querySelector("details");
+        if (assetBox) { assetBox.open = false; }
 
     });
 
@@ -1398,7 +1767,10 @@ async function loadExpenses(){
         last.querySelector(".exp").value = item.value;
 
         last.querySelector(".exp-title").innerText =
-        item.name || "تكلفة جديدة";
+        item.name || T("new_expense");
+
+        var expBox = last.querySelector("details");
+        if (expBox) { expBox.open = false; }
 
     });
 
@@ -1476,7 +1848,10 @@ async function loadServices(){
         last.querySelector(".profit").value = item.profit;
 
         last.querySelector(".service-title").innerText =
-        item.name || "خدمة جديدة";
+        item.name || T("new_service");
+
+        var serviceBox = last.querySelector("details");
+        if (serviceBox) { serviceBox.open = false; }
 
     });
 
@@ -1598,5 +1973,36 @@ document.addEventListener("toggle", function(e){
 window.getUserId = async function(){ try { const r = await window.supabaseClient.auth.getSession(); return (r.data && r.data.session) ? r.data.session.user.id : null; } catch (_) { return null; } };</script>
 <script src="js/notification.js"></script>
 <script src="js/preferences.js"></script>
+
+<!-- keep this page's own translations in step with the app's language switch -->
+<script>
+(function () {
+    if (window.__pricingI18nHook) { return; }
+    window.__pricingI18nHook = true;
+
+    var base = window.applyTranslations;
+
+    window.applyTranslations = function () {
+        try { if (base) { base(); } } catch (e) { /* keep going */ }
+        try { applyPricingI18n(); } catch (e) { /* keep going */ }
+    };
+
+    var btn = document.getElementById("languageToggle");
+    if (btn) {
+        btn.addEventListener("click", function () {
+            setTimeout(function () {
+                try { applyPricingI18n(); } catch (e) { /* keep going */ }
+            }, 30);
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        setTimeout(function () {
+            try { applyPricingI18n(); } catch (e) { /* keep going */ }
+        }, 0);
+    });
+})();
+</script>
+
 </body>
 </html>
