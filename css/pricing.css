@@ -643,6 +643,21 @@ html[dir="rtl"] .pr-item[open] summary::before {
     gap: 10px;
 }
 
+/* number fields: no stepper arrows, the numbers are typed or pasted */
+.pr-inp input[type="number"],
+.pr-field input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.pr-inp input[type="number"]::-webkit-outer-spin-button,
+.pr-inp input[type="number"]::-webkit-inner-spin-button,
+.pr-field input[type="number"]::-webkit-outer-spin-button,
+.pr-field input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
 /* label above each input inside a card */
 .pr-inp {
     display: flex;
