@@ -836,6 +836,16 @@ html[dir="rtl"] .pr-item[open] summary::before {
     background: var(--bg-tertiary);
 }
 
+/* empty state row (React editions render it as a row) */
+.pr-table tbody td.pr-empty {
+    text-align: center;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 26px 16px;
+    white-space: normal;
+}
+
 /* empty state, written by the page's language layer */
 .pr-table tbody:empty::after {
     content: attr(data-empty);
