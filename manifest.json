@@ -1,6 +1,6 @@
 {
-  "name": "Dentix",
-  "short_name": "Dentix",
+  "name": "Odentical",
+  "short_name": "Odentical",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

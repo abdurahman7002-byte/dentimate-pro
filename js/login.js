@@ -6,7 +6,7 @@
 
     const TXT = {
         ar: {
-            title: "تسجيل الدخول - Dentimate Pro",
+            title: "تسجيل الدخول - Odentical",
             tagline: "منصة إدارة العيادات الطبية الحديثة",
             tabManager: "مدير", tabEmployee: "موظف",
             hSignin: "تسجيل الدخول", hCreate: "إنشاء حساب مدير جديد",
@@ -28,7 +28,7 @@
             netErr: "تعذر الاتصال بالنظام"
         },
         en: {
-            title: "Sign in - Dentimate Pro",
+            title: "Sign in - Odentical",
             tagline: "Modern clinic management platform",
             tabManager: "Manager", tabEmployee: "Employee",
             hSignin: "Sign in", hCreate: "Create new manager account",
