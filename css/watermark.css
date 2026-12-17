@@ -1,0 +1,56 @@
+/* =========================================================
+   ODENTICAL - WATERMARK
+   The master mark (mono build: every stroke is currentColor) as a
+   faint layer behind the page, so it takes the page's own text
+   colour: dark ink on light screens, white on dark screens.
+   One knob: --odentical-watermark-opacity.
+   Behind everything (z-index -1), no pointer events, hidden in print.
+   The vector is embedded so it cannot go missing from a deploy and
+   every edition carries the same bytes.
+   ========================================================= */
+
+/* Light is the default theme, so it carries the default value; the dark
+   override is one step higher because white ink on a dark screen reads
+   lighter than dark ink on a white one. */
+:root {
+    --odentical-watermark-opacity: 0.05;
+    --odentical-watermark-size: clamp(320px, 46vw, 780px);
+}
+
+html[data-theme="dark"] {
+    --odentical-watermark-opacity: 0.06;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset-inline-end: calc(var(--odentical-watermark-size) * -0.18);
+    bottom: calc(var(--odentical-watermark-size) * -0.30);
+    width: var(--odentical-watermark-size);
+    height: var(--odentical-watermark-size);
+    background-color: currentColor;
+    opacity: var(--odentical-watermark-opacity);
+    -webkit-mask-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBPZGVudGljYWwgbWFyaywgbW9ub2Nocm9tZTogZXZlcnkgc3Ryb2tlIGFuZCBmaWxsIGlzIGN1cnJlbnRDb2xvciwgc28gaXQgdGFrZXMgdGhlIGNvbG91ciBvZiBpdHMgY29udGFpbmVyLiAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJPZGVudGljYWwiPgogIDx0aXRsZT5PZGVudGljYWw8L3RpdGxlPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTUzLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjY2LjYiLz4KICA8bGluZSB4MT0iMjMwLjQiIHkxPSIyMzAuNCIgeDI9Ijg2LjgiIHkyPSI4Ni44IiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSI0OC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjM1LjgiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgo8L3N2Zz4K");
+    mask-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBPZGVudGljYWwgbWFyaywgbW9ub2Nocm9tZTogZXZlcnkgc3Ryb2tlIGFuZCBmaWxsIGlzIGN1cnJlbnRDb2xvciwgc28gaXQgdGFrZXMgdGhlIGNvbG91ciBvZiBpdHMgY29udGFpbmVyLiAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJPZGVudGljYWwiPgogIDx0aXRsZT5PZGVudGljYWw8L3RpdGxlPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTUzLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjY2LjYiLz4KICA8bGluZSB4MT0iMjMwLjQiIHkxPSIyMzAuNCIgeDI9Ijg2LjgiIHkyPSI4Ni44IiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSI0OC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjM1LjgiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgo8L3N2Zz4K");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    pointer-events: none;
+    user-select: none;
+    z-index: -1;
+}
+
+@media (max-width: 600px) {
+    :root {
+        --odentical-watermark-size: 66vw;
+    }
+}
+
+@media print {
+    body::after {
+        display: none !important;
+    }
+}
