@@ -81,3 +81,56 @@ body::after {
         height: 15px;
     }
 }
+
+/* =========================================================
+   THE BRAND TILE
+   The mark on its navy surface (images/odentical-icon.svg): the login
+   logo, the waiting-screen fallback and the app icons all use it, so the
+   tile is the same artwork everywhere.
+   ========================================================= */
+
+.hero-logo {
+    background: none;
+    box-shadow: none;
+}
+
+.hero-logo .odentical-icon {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.odentical-tile {
+    width: 40px;
+    height: 40px;
+    display: block;
+}
+
+/* The floating decoration on the pages is the mark now, at the same faint weight. */
+.floating-icon.odentical-mark {
+    width: 1.35em;
+    height: 1.35em;
+    display: block;
+}
+
+.welcome-banner .odentical-mark {
+    width: 16px;
+    height: 16px;
+    color: #59c3ff;
+}
+
+/* Waiting screen: the tile replaces the gradient badge, so there is no
+   tile-inside-a-tile. */
+.logo:has(.odentical-tile) {
+    background: none;
+    box-shadow: none;
+}
+
+.logo:has(.odentical-tile)::after {
+    display: none;
+}
+
+.logo .odentical-tile {
+    width: 82px;
+    height: 82px;
+}

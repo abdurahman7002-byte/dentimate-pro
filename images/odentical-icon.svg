@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Odentical mark: the O with the hand at eleven and the dot at the centre.
+     Chosen by the owner on 17 Dec 2026. Geometry is expressed on a 512 grid. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Odentical">
+  <title>Odentical</title>
+  <rect width="512" height="512" rx="115.2" fill="#0F172A"/>
+  <g fill="none" stroke="#F8FAFC" stroke-width="66.6">
+    <circle cx="256" cy="256" r="86.8"/>
+  </g>
+  <g stroke="#5EEAD4" stroke-width="48.6" stroke-linecap="round">
+    <line x1="230.4" y1="230.4" x2="86.8" y2="86.8"/>
+  </g>
+  <circle cx="256" cy="256" r="35.8" fill="#F8FAFC"/>
+</svg>
