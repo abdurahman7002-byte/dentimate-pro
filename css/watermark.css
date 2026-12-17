@@ -54,3 +54,30 @@ body::after {
         display: none !important;
     }
 }
+
+/* =========================================================
+   THE MARK IN THE LOGO TILE AND THE HEADER BADGE
+   Replaces the old tooth glyph; the tiles themselves keep their
+   size, radius, gradient and shadow.
+   ========================================================= */
+
+.hero-logo .odentical-mark {
+    width: 56px;
+    height: 56px;
+    display: block;
+    color: #fff;
+}
+
+.welcome-icon .odentical-mark {
+    width: 18px;
+    height: 18px;
+    display: block;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .welcome-icon .odentical-mark {
+        width: 15px;
+        height: 15px;
+    }
+}
