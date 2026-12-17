@@ -56,38 +56,6 @@
     </div>
 
 
-    <!-- ===== HOME PAGE CARDS (17 Dec 2026) ===== -->
-    <div class="settings-card" id="homeCardsCard">
-        <div class="card-header">
-            <div class="card-header-icon">
-                <i class="fa-solid fa-table-cells-large"></i>
-            </div>
-            <div>
-                <h2>Home page cards / بطاقات الصفحة الرئيسية</h2>
-                <p>اختر البطاقات التي تظهر في الصفحة الرئيسية. التغيير يظل محفوظًا بعد إغلاق البرنامج.</p>
-            </div>
-        </div>
-
-        <div class="form-group" style="display:flex;align-items:center;gap:12px">
-            <input type="checkbox" id="hcAppointmentRequests" style="width:18px;height:18px">
-            <label for="hcAppointmentRequests" style="margin:0">طلبات المواعيد / Appointment requests</label>
-        </div>
-
-        <div class="form-group" style="display:flex;align-items:center;gap:12px">
-            <input type="checkbox" id="hcLabDeliveries" style="width:18px;height:18px">
-            <label for="hcLabDeliveries" style="margin:0">تسليمات المعمل / Upcoming lab deliveries</label>
-        </div>
-
-        <div class="form-group" style="display:flex;align-items:center;gap:12px">
-            <input type="checkbox" id="hcUpcomingAppointments" style="width:18px;height:18px">
-            <label for="hcUpcomingAppointments" style="margin:0">المواعيد القادمة / Upcoming appointments</label>
-        </div>
-
-        <p style="font-size:13px;opacity:.75;margin-top:8px">
-            إخفاء بطاقة لا يحذف بياناتها. / Hiding a card does not delete anything in it.
-        </p>
-    </div>
-
     <!-- ===== SETTINGS FORM CARD ===== -->
     <div class="settings-card">
 
@@ -670,32 +638,8 @@
 <script src="js/preferences.js"></script>
 <script src="js/notification.js"></script>
 <script src="js/clinic-settings.js"></script>
-<script src="js/home-cards.js"></script>
 
 <script src="js/confirm-modal.js"></script>
 <script src="js/native-dialogs.js"></script>
-<script>
-(function () {
-    function bind() {
-        if (!window.HomeCards) return;
-        var map = {
-            hcAppointmentRequests: "appointmentRequests",
-            hcLabDeliveries: "labDeliveries",
-            hcUpcomingAppointments: "upcomingAppointments"
-        };
-        var state = HomeCards.read();
-        Object.keys(map).forEach(function (id) {
-            var box = document.getElementById(id);
-            if (!box) return;
-            box.checked = state[map[id]] !== false;
-            box.addEventListener("change", function () {
-                HomeCards.set(map[id], box.checked);
-            });
-        });
-    }
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
-    else bind();
-})();
-</script>
 </body>
 </html>
