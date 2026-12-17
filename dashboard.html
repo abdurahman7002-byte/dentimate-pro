@@ -245,7 +245,7 @@
 <!-- فاصل  -->
 <div class="dashboard-divider"></div>
 
-    <div class="card" class="appointment-requests-section">
+    <div class="card appointment-requests-section" id="cardAppointmentRequests">
 
     <div class="section-header">
 
@@ -264,17 +264,18 @@
 </div>
 
 <!-- فاصل  -->
-<div class="dashboard-divider"></div>
+<div class="dashboard-divider" id="dividerAppointmentRequests"></div>
 
 
 
 <div class="dashboard-card">
+
+    <div class="card" id="cardLabDeliveries"> 
+
     <h2 class="section-title" style="margin-bottom:20px; color:#114dcfe7;">
         <i class="fa-solid fa-screwdriver-wrench"></i>
         <span data-i18n="8">Upcoming Lab Deliveries</span>
     </h2>
-
-    <div class="card"> 
 
     <div id="deliveryReminders" class="delivery-reminders-scroll"></div>
 
@@ -282,7 +283,7 @@
 
 
     <!-- فاصل  -->
-<div class="dashboard-divider"></div>
+<div class="dashboard-divider" id="dividerLabDeliveries"></div>
 
 
 
@@ -1957,5 +1958,6 @@
 </button>
 <script src="js/fullscreen.js"></script>
 <script src="js/native-dialogs.js"></script>
+<script src="js/home-cards.js"></script>
 </body>
 </html>
