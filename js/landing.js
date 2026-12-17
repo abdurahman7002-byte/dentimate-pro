@@ -102,7 +102,7 @@ function fillClinicData(data){
     document.getElementById(
         "clinicName"
     ).textContent =
-    data.clinic_name || "Dentix Clinic";
+    data.clinic_name || "Odentical Clinic";
 
     document.getElementById(
         "clinicDescription"

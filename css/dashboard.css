@@ -11760,3 +11760,18 @@ body.light-mode #themeToggle:hover span {
     }
 }
 
+
+/* =========================================================
+   The two glow blobs are decorative and used to sit 100px outside the
+   header box, which widened the page and let the dashboard scroll sideways
+   at desktop widths. They are pulled inside the header instead of clipped,
+   so the notification panel that lives in the header keeps working.
+   ========================================================= */
+
+.dashboard-header .header-glow-1 {
+    right: 0;
+}
+
+.dashboard-header .header-glow-2 {
+    left: 0;
+}

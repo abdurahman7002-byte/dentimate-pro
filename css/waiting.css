@@ -737,3 +737,151 @@ footer {
 
     font-weight:700;
 }
+
+/* =========================================================
+   PHONES (<= 480px): the waiting header stays one fixed-height row.
+   The clinic name gets two lines at most, the Back button stays inside
+   the edge, and the clock shrinks to its digital readout. The analog face
+   is 170px wide and cannot share a 320px row, so it is hidden here.
+   ========================================================= */
+@media (max-width: 480px) {
+
+    .header {
+        height: 64px;
+        flex: 0 0 64px;
+        padding: 0 10px;
+        margin: 8px;
+        border-radius: 16px;
+        gap: 8px;
+        overflow: hidden;
+    }
+
+    .clinic-info {
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+    }
+
+    .logo .odentical-tile {
+        width: 30px;
+        height: 30px;
+    }
+
+    .clinic-info > div:not(.logo) {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .clinic-info h1 {
+        font-size: 14px;
+        line-height: 1.25;
+        letter-spacing: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .clinic-info span {
+        display: none;
+    }
+
+    .back-btn {
+        margin: 0;
+        padding: 7px 10px;
+        font-size: 11px;
+        gap: 5px;
+        border-radius: 10px;
+        flex: 0 0 auto;
+    }
+
+    .back-btn i {
+        font-size: 11px;
+    }
+
+    .clock-wrapper {
+        flex: 0 0 auto;
+        gap: 0;
+    }
+
+    .analog-clock {
+        display: none;
+    }
+
+    #clock {
+        padding: 4px 7px;
+        font-size: 11px;
+        letter-spacing: 0;
+        border-radius: 10px;
+        gap: 0;
+    }
+
+    /* Stack the two panels: side by side they push their own content past
+       the screen edge and the page scrolls sideways. */
+    .main-layout {
+        grid-template-columns: 1fr;
+        padding: 14px;
+        gap: 16px;
+    }
+
+    .current-patients-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-time {
+        min-width: 0;
+        flex-wrap: wrap;
+        max-width: 100%;
+    }
+
+    .current-patient-item,
+    .patient-card {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+/* Very narrow phones (<= 360px): shave the row so the clinic name keeps two
+   readable lines instead of being cut after a word or two. */
+@media (max-width: 360px) {
+
+    .clinic-info {
+        gap: 6px;
+    }
+
+    .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+    }
+
+    .logo .odentical-tile {
+        width: 26px;
+        height: 26px;
+    }
+
+    .clinic-info h1 {
+        font-size: 13px;
+    }
+
+    .back-btn {
+        padding: 6px 8px;
+    }
+
+    #clock {
+        padding: 4px 6px;
+        font-size: 10px;
+    }
+
+    .main-layout {
+        padding: 12px 10px;
+    }
+}
